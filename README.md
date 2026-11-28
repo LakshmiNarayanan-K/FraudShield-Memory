@@ -4,7 +4,7 @@
 
 > **Project status: pre-implementation.** This repository has just been initialized. No application code exists yet, and nothing in this document describes working software — every feature listed is **planned** unless marked otherwise. **Implemented features: none.** No benchmark results, screenshots, demo links, or deployment claims are made or implied.
 
-Built for **[ContextCon: Remember Everything](https://www.hackerearth.com/community/challenges/hackathon/contextcon-remember-everything/)** — Challenge 03, *"Remember the Attacker"* (Agentic Fraud Detection), organized by YugabyteDB. Submission deadline: **17 January 2027**.
+Built for **[ContextCon: Remember Everything](https://www.hackerearth.com/community/challenges/hackathon/contextcon-remember-everything/)** — Challenge 03, *"Remember the Attacker"* (Agentic Fraud Detection), organized by YugabyteDB. 
 
 ---
 
