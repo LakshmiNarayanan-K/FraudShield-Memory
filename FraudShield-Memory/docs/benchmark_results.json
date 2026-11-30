@@ -1,0 +1,866 @@
+{
+  "run_id": "bench-20261128T131308-audit-final",
+  "seed": 20261128,
+  "dataset": "synthetic, 24 labeled cases",
+  "thresholds": "identical between modes; unanimous-disclosure history (README)",
+  "definitions": {
+    "predicted_alert": "recommended_action != 'allow' (any non-allow decision counts as alert)",
+    "ato_cashout_stopped_rate": "share of ATO-labeled cases whose final decision is hold or block",
+    "ato_detection_delay_events_mean": "mean over ATO cases with a reachable hold/block prefix decision of the prefix index at which the streaming decision first reached hold/block",
+    "ato_undetected": "ATO cases that never reached hold/block under the prefix decisions (delay undefined)",
+    "strict_ato_lens": "positive class = ATO only (CNP fraud counts as negative)",
+    "any_fraud_lens": "positive class = ATO or OTHER_FRAUD (CNP fraud counts as positive)"
+  },
+  "results": {
+    "memory_off": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "accuracy": 1.0,
+      "ato_cashout_stopped_rate": 0.3,
+      "ato_detection_delay_events_mean": 4.0,
+      "evidence_completeness_tp": 1.0,
+      "runtime_ms_mean": 13.7,
+      "ato_cases": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 14,
+      "ato_undetected": 7,
+      "tokens_total": 0,
+      "confusion_strict_ato": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 14,
+        "fp_cases": [],
+        "fn_cases": []
+      },
+      "confusion_any_fraud": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 12,
+        "fp_cases": [],
+        "fn_cases": [
+          "CASE-CNP-0000",
+          "CASE-CNP-0001"
+        ]
+      },
+      "total_runtime_ms": 463.7
+    },
+    "memory_on": {
+      "precision": 0.9091,
+      "recall": 1.0,
+      "false_positive_rate": 0.0714,
+      "accuracy": 0.9583,
+      "ato_cashout_stopped_rate": 1.0,
+      "ato_detection_delay_events_mean": 3.0,
+      "evidence_completeness_tp": 1.0,
+      "runtime_ms_mean": 39.7,
+      "ato_cases": 10,
+      "tp": 10,
+      "fp": 1,
+      "fn": 0,
+      "tn": 13,
+      "ato_undetected": 0,
+      "tokens_total": 0,
+      "pattern_retrieval_hit_rate": 1.0,
+      "confusion_strict_ato": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 0,
+        "tn": 13,
+        "fp_cases": [
+          "CASE-CNP-0000"
+        ],
+        "fn_cases": []
+      },
+      "confusion_any_fraud": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "tn": 12,
+        "fp_cases": [],
+        "fn_cases": [
+          "CASE-CNP-0001"
+        ]
+      },
+      "total_runtime_ms": 2116.8
+    }
+  },
+  "case_level": {
+    "memory_off": [
+      {
+        "case_id": "CASE-ATO-0003",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.58,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.849667999920712,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-ATO-0006",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.58,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.743357999852378,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-ATO-0007",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.58,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.283187000093676,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-ATO-0009",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "hold",
+        "score": 0.62,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.85923799991906,
+        "delay_events": 4
+      },
+      {
+        "case_id": "CASE-ATO-0012",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "hold",
+        "score": 0.62,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.7771129998564,
+        "delay_events": 4
+      },
+      {
+        "case_id": "CASE-ATO-0015",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.58,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.86058999994566,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-ATO-0018",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.58,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.15148899993801,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-ATO-0021",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.58,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.71005199987485,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-ATO-0026",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.54,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.124394999977085,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-ATO-0030",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "hold",
+        "score": 0.62,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.961950000089928,
+        "delay_events": 4
+      },
+      {
+        "case_id": "CASE-BND-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 15.062503999843102,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BND-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.744835000125022,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BND-0002",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.175085000057152,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BND-0003",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 14.93993600001886,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BNE-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_beneficiary",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.544995999860475,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BNE-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_beneficiary",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 14.775245999999242,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.374572999964585,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 19.04429399996843,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0002",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 15.326619999996183,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0003",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.153529999954117,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BTV-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_travel",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.04,
+        "n_evidence": 2,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 14.527912999938053,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BTV-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_travel",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.08,
+        "n_evidence": 2,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.185595000095418,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-CNP-0000",
+        "ground_truth": "OTHER_FRAUD",
+        "scenario": "card_not_present_fraud",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.08,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 13.204455999812126,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-CNP-0001",
+        "ground_truth": "OTHER_FRAUD",
+        "scenario": "card_not_present_fraud",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.04,
+        "n_evidence": 4,
+        "retrieved": [],
+        "retrieved_note": false,
+        "runtime_ms": 12.938762000203496,
+        "delay_events": null
+      }
+    ],
+    "memory_on": [
+      {
+        "case_id": "CASE-ATO-0003",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.88,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 66.91566499989676,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0006",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.88,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 36.64713800003483,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0007",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.88,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 37.6144409999597,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0009",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.92,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 36.09253100012211,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0012",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.92,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 41.064203999894744,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0015",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.88,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 38.0012750001697,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0018",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.88,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 44.61039700004221,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0021",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.88,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 41.548028000079285,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0026",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.84,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 41.524084000002404,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-ATO-0030",
+        "ground_truth": "ATO",
+        "scenario": "ato_kill_chain",
+        "predicted_alert": true,
+        "blocked_or_held": true,
+        "action": "block",
+        "score": 0.92,
+        "n_evidence": 4,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": true,
+        "runtime_ms": 36.60282999999254,
+        "delay_events": 3
+      },
+      {
+        "case_id": "CASE-BND-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 37.027607999789325,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BND-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 35.40552499998739,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BND-0002",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 36.37722999997095,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BND-0003",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_new_device",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 35.81247099987195,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BNE-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_beneficiary",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 2,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 35.26018900015515,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BNE-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_beneficiary",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 34.54406099990592,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 39.599576000000525,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 38.176991999989696,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0002",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 42.360999000038646,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BPR-0003",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_password_reset",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.0,
+        "n_evidence": 1,
+        "retrieved": [
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 38.19540700010293,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BTV-0000",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_travel",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.04,
+        "n_evidence": 2,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 37.803144000008615,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-BTV-0001",
+        "ground_truth": "BENIGN",
+        "scenario": "benign_travel",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.08,
+        "n_evidence": 2,
+        "retrieved": [
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 39.827266999964195,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-CNP-0000",
+        "ground_truth": "OTHER_FRAUD",
+        "scenario": "card_not_present_fraud",
+        "predicted_alert": true,
+        "blocked_or_held": false,
+        "action": "step_up",
+        "score": 0.38,
+        "n_evidence": 4,
+        "retrieved": [
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 38.47590400005174,
+        "delay_events": null
+      },
+      {
+        "case_id": "CASE-CNP-0001",
+        "ground_truth": "OTHER_FRAUD",
+        "scenario": "card_not_present_fraud",
+        "predicted_alert": false,
+        "blocked_or_held": false,
+        "action": "allow",
+        "score": 0.34,
+        "n_evidence": 4,
+        "retrieved": [
+          "6249251b-8a32-44e3-a4cd-ddb36f87c1df",
+          "2bc011ef-3eae-4b54-97be-f9a37feefdd4",
+          "2a42b4b7-240a-4918-ae33-bc71b1f945d5"
+        ],
+        "retrieved_note": false,
+        "runtime_ms": 42.972635000069204,
+        "delay_events": null
+      }
+    ]
+  }
+}

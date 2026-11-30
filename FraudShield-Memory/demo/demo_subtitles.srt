@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:18,520
+Financial fraud rarely happens through a single suspicious transaction. Attackers operate through a sequence of seemingly ordinary events. FraudShield
+Memory is designed to recognize these patterns by combining intelligent agents, deterministic risk analysis, and governed shared memory.
+
+2
+00:00:18,520 --> 00:00:37,740
+Consider an account takeover. A new device logs in. The recovery email changes. A new beneficiary is added. Finally, a transfer of forty-nine
+thousand nine hundred rupees is attempted. Individually, these events may appear ordinary. Together, they form a recognizable attack sequence.
+
+3
+00:00:37,740 --> 00:00:58,880
+FraudShield Memory uses seven specialized agents covering identity, device sessions, payments, graph correlation, historical memory, risk aggregation, and explanation. These agents contribute evidence to a deterministic scoring
+engine. Risk decisions remain auditable and independent of language-model judgment.
+
+4
+00:00:58,880 --> 00:01:14,900
+First, we investigate the case without historical shared memory. The deterministic rules calculate a risk score of zero point five eight. The
+system recommends step-up authentication. The suspicious sequence is recognized, but the transfer is not blocked.
+
+5
+00:01:14,900 --> 00:01:32,170
+Now we enable shared memory. FraudShield retrieves the previously confirmed account takeover playbook from Meko. The historical pattern contributes
+additional evidence. The risk score increases to zero point eight eight, and the system recommends blocking the transaction.
+
+6
+00:01:32,170 --> 00:01:47,770
+Every decision is supported by named rules and evidence events. Hypotheses remain separate from confirmed patterns. An analyst must explicitly approve
+any promotion to collective memory. No agent can autonomously promote its own hypothesis.
+
+7
+00:01:47,770 --> 00:02:09,460
+In our reproducible benchmark of twenty-four synthetic cases, memory-enabled investigation stopped all ten account takeover cashouts, compared with three of ten without memory. Strict account takeover recall remained one point zero
+in both modes. These results demonstrate the mechanism, not proven real-world production performance.
+
+8
+00:02:09,460 --> 00:02:26,969
+FraudShield Memory demonstrates how defenders can recognize the attacker's sequence, not just individual transactions. By combining explainable agents,
+deterministic decisions, and governed shared memory, it creates a more context-aware approach to fraud investigation.
