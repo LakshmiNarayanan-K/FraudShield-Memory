@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FraudShield Memory — explainable, attacker-centric account-takeover investigation prototype for ContextCon Challenge 03.">
+<title>FraudShield Memory | ContextCon Challenge 03</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e31;--panel2:#14263d;--text:#edf5ff;--muted:#9db0c8;--cyan:#58e1dc;--blue:#70a7ff;--gold:#ffc66d;--line:#29415d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17365a 0,transparent 38%),linear-gradient(180deg,#07111f,#091625 60%,#07111f);color:var(--text);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:28px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:8px 0 22px}.brand{font-weight:800;letter-spacing:.12em;font-size:13px}.tag{border:1px solid #32616c;color:var(--cyan);border-radius:99px;padding:5px 12px;font-size:12px}
+.hero{padding:72px 0 48px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.04em;margin:16px 0}.hero p{max-width:760px;color:var(--muted);font-size:19px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;text-decoration:none;padding:11px 17px;border-radius:10px;font-weight:700;background:var(--cyan);color:#061521}.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 58px}.stat,.card{background:linear-gradient(145deg,var(--panel),#0d1929);border:1px solid var(--line);border-radius:16px;padding:20px}.stat strong{display:block;font-size:26px;color:var(--cyan)}.stat span{font-size:12px;color:var(--muted)}
+section{margin:54px 0}.section-head{margin-bottom:20px}.section-head small{color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;font-weight:700}.section-head h2{font-size:30px;margin:5px 0}.section-head p{color:var(--muted);max-width:780px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.step b{display:block;color:var(--gold);font-size:13px;margin-bottom:7px}.step span{font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center}.node{background:var(--panel2);border:1px solid #36516e;border-radius:12px;padding:15px;text-align:center;font-weight:700}.node small{display:block;color:var(--muted);font-weight:400;margin-top:5px}.arrow{text-align:center;color:var(--cyan);font-size:23px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.score{font-size:38px;font-weight:800;margin:8px 0}.off .score{color:#ffbf75}.on .score{color:var(--cyan)}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}th{color:var(--cyan);font-size:13px}td{color:#dce8f6}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#211d18;color:#f5dfbd;border-radius:0 10px 10px 0;margin-top:16px}
+ul{padding-left:20px;color:#dce8f6}.good{color:#8fe6c5}.pending{color:#ffcc82}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#050d17;border:1px solid var(--line);padding:18px;border-radius:12px;color:#c9e7ff;font-size:13px}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.steps,.flow{grid-template-columns:repeat(2,1fr)}.grid,.compare{grid-template-columns:1fr}.hero{padding-top:48px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">FRAUDSHIELD MEMORY</div><div class="tag">CONTEXTCON · CHALLENGE 03</div></header>
+<div class="hero">
+<div class="eyebrow">Remember the Attacker</div>
+<h1>Fraud detection that<br><span style="color:var(--cyan)">remembers behavior.</span></h1>
+<p>An explainable, attacker-centric account-takeover investigation prototype. FraudShield Memory connects a sequence of individually ordinary events into a risk decision informed by governed historical memory.</p>
+<div class="actions"><a class="btn" href="#approach">Explore the project</a><a class="btn alt" href="#benchmark">View benchmark</a></div>
+</div>
+<div class="stats">
+<div class="stat"><strong>0.58 → 0.88</strong><span>Flagship risk score · memory OFF → ON</span></div>
+<div class="stat"><strong>30% → 100%</strong><span>ATO cashout stopped · synthetic benchmark</span></div>
+<div class="stat"><strong>24</strong><span>Synthetic benchmark cases</span></div>
+<div class="stat"><strong>24/24</strong><span>Automated tests passed</span></div>
+</div>
+<section id="approach">
+<div class="section-head"><small>The problem</small><h2>Fraud is often a sequence, not a single event.</h2><p>A new device, a recovery change, a new beneficiary, and a material transfer may each look ordinary in isolation. The suspicious signal emerges from their order and relationship.</p></div>
+<div class="steps">
+<div class="step"><b>01 · ACCESS</b><span>New device login</span></div>
+<div class="step"><b>02 · CONTROL</b><span>Recovery email changed</span></div>
+<div class="step"><b>03 · PREPARATION</b><span>New beneficiary added</span></div>
+<div class="step"><b>04 · CASHOUT</b><span>₹49,900 transfer attempt</span></div>
+</div>
+</section>
+<section>
+<div class="section-head"><small>How it works</small><h2>From event stream to explainable decision</h2><p>Seven deterministic agent components organize evidence and feed a weighted-rules engine. The current prototype uses template explanations; it does not exercise an LLM path.</p></div>
+<div class="flow">
+<div class="node">Event intake<small>Identity · device · payment</small></div><div class="node">Evidence correlation<small>Sequence and graph context</small></div><div class="node">Historical retrieval<small>Governed Meko memory</small></div><div class="node">Risk decision<small>Weighted rules · audit trail</small></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>System of record</h3><p class="muted">PostgreSQL 17 stores system records, verdicts, evidence references, and audit history.</p></div>
+<div class="card"><h3>Governed shared memory</h3><p class="muted">Local self-hosted Meko retrieves attacker playbooks. Promotion is analyst-gated and one-way; no promotion was performed in this project.</p></div>
+</div>
+</section>
+<section>
+<div class="section-head"><small>Flagship scenario</small><h2>Memory changes the decision before cashout.</h2><p>The same code path runs with memory OFF and ON. The difference is the exact historical ATO playbook retrieved for the investigation.</p></div>
+<div class="compare">
+<div class="card off"><div class="muted">MEMORY OFF</div><div class="score">0.58</div><b>Step-up</b><p class="muted">Rules-only score on the flagship sequence.</p></div>
+<div class="card on"><div class="muted">MEMORY ON</div><div class="score">0.88</div><b>Block</b><p class="muted">Retrieved ATO-017 playbook raises the risk score before the ₹49,900 transfer.</p></div>
+</div>
+</section>
+<section id="benchmark">
+<div class="section-head"><small>Reproducible evaluation</small><h2>Measured on a seeded synthetic benchmark</h2><p>Canonical run: bench-20261128T131308-audit-final · seed 20261128 · 24 cases, including 10 ATO cases.</p></div>
+<table><thead><tr><th>Metric</th><th>Memory OFF</th><th>Memory ON</th></tr></thead><tbody>
+<tr><td>ATO cashout stopped</td><td>0.30</td><td>1.00</td></tr>
+<tr><td>Detection delay (events)</td><td>4.0</td><td>3.0</td></tr>
+<tr><td>Recall</td><td>1.0000</td><td>1.0000</td></tr>
+<tr><td>Precision</td><td>1.0000</td><td>0.9091</td></tr>
+<tr><td>Strict-ATO false-positive rate</td><td>0.0000</td><td>0.0714</td></tr>
+</tbody></table>
+<div class="note">Trade-off disclosed: memory ON introduced one strict-ATO false positive (CASE-CNP-0000), scored 0.38 and received step-up only. These are synthetic results, not evidence of production performance.</div>
+</section>
+<section>
+<div class="section-head"><small>Verification boundaries</small><h2>What was tested — and what was not</h2></div>
+<div class="grid">
+<div class="card"><h3 class="good">Tested</h3><ul><li>PostgreSQL 17</li><li>Local self-hosted Meko retrieval</li><li>24/24 automated tests</li><li>Four identical benchmark reproductions</li><li>Human review and audit trail paths</li></ul></div>
+<div class="card"><h3 class="pending">Not tested / not executed</h3><ul><li>YugabyteDB / YSQL integration</li><li>Meko Cloud</li><li>LLM-based explanation generation</li><li>Collective-memory promotion</li><li>Production deployment or real-world fraud performance</li></ul></div>
+</div>
+</section>
+<section>
+<div class="section-head"><small>Reproduce locally</small><h2>Run the prototype</h2><p>Local prototype requirements: Python 3.13, PostgreSQL 17, and local self-hosted Meko MCP.</p></div>
+<pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+
+# Create and initialize the database
+createdb fraudshield
+psql "$FRAUDSHIELD_DB_DSN" -f src/database/schema.sql
+
+# Generate seeded synthetic data
+PYTHONPATH=. python3 scripts/generate_synthetic_data.py --reset
+
+# Start local Meko and seed playbooks
+meko start
+PYTHONPATH=. python3 scripts/seed_meko.py
+
+# Start API and dashboard
+PYTHONPATH=. uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+PYTHONPATH=. FS_API_URL=http://127.0.0.1:8000 streamlit run dashboard/app.py</pre>
+<p class="muted">Use the full setup guide and pinned dependencies from the source package. Never commit your local .env file.</p>
+</section>
+<footer><b>FraudShield Memory</b> · ContextCon Challenge 03: Remember the Attacker<br>Research / hackathon prototype · Synthetic data only · No hosted backend is provided by this showcase page.</footer>
+</main></body></html>
